@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.11.0 (2026-11-26)
+
+- **Challenges are written to rules based on ASD-STE100** (Simplified Technical English): short
+  sentences, one word for one meaning, active voice, exact quantities ("a word that occurs 3 times
+  is in the group 3 times"), no idioms, and a small example after each rule about repeats, order,
+  case or boundaries. They cover the README, hints, explanation and test messages.
+- **The validator rejects a README contract sentence of more than 30 words** (the prompt asks for
+  20–25), so Claude splits it in the fix round.
+- **`ginga review` quotes sentences a reader can take two ways** in its "About the challenge"
+  section.
+- The 18 reference examples are rewritten to the same rules. python.ecosystem now says "a total of
+  0 or less", which is what its reference already did.
+
+
 ## 0.10.0 (2026-11-24)
 
 - **`ginga flag` notes a problem with a challenge that isn't worth a discard:** README wording that
