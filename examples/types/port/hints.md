@@ -7,5 +7,6 @@ Use `Math.floor(v / size)` for floor division. To count, use a `Map<number, numb
 numbers. Object keys are strings, and they sort as strings.
 
 ## Hint 3
-`const counts = new Map<number, number>(); for (const v of values) { const b = Math.floor(v / size); counts.set(b, (counts.get(b) ?? 0) + 1); }`
-then `[...counts].sort((a, b) => a[0] - b[0])`.
+A `Map` keeps its keys in insertion order, not in number order. So sort the entries at the end,
+with a number comparator: `(a, b) => a[0] - b[0]`. Without a comparator, `sort()` compares
+strings and puts `10` before `9`.

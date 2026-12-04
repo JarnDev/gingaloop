@@ -4,7 +4,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, test } from "node:test";
 import { builtInRules } from "../src/lessons.mjs";
-import { MAX_SENTENCE_WORDS, longSentences, staticProblems } from "../src/runner.mjs";
+import { MAX_HINT3_CODE_LINES, MAX_SENTENCE_WORDS, longSentences, longestCodeBlock, staticProblems } from "../src/runner.mjs";
+import { parseHints } from "../src/vault.mjs";
 import { typeInfo } from "../src/types.mjs";
 import { PKG_ROOT } from "../src/workspace.mjs";
 
@@ -59,4 +60,44 @@ test("the writing rules are in the generation prompt, inside what learn treats a
   assert.match(rules, /One word, one meaning/);
   assert.match(rules, /kept once per occurrence/, "the counter-example that started this");
   assert.match(rules, /more than 30 words/, "the prompt states the validator's limit");
+});
+
+test("longestCodeBlock counts the non-empty lines of the longest fenced block", () => {
+  assert.equal(longestCodeBlock("no code, only `inline`"), 0);
+  assert.equal(longestCodeBlock("```\na\n\nb\n```\ntext\n```js\n1\n2\n3\n```"), 3);
+  assert.equal(MAX_HINT3_CODE_LINES, 3);
+});
+
+test("the validator rejects a hint 3 with a long code block and accepts a short one", () => {
+  const dir = join(tmp, "h");
+  cpSync(join(PKG_ROOT, "examples", "python"), dir, { recursive: true });
+  const hintsPath = join(dir, "hints.md");
+  const base = readFileSync(hintsPath, "utf8").replace(/## Hint 3[\s\S]*$/, "## Hint 3\n");
+  const block = (n) => ["```", ...Array.from({ length: n }, (_, i) => `step ${i}`), "```"].join("\n");
+  const hint3Problems = () => staticProblems(dir).filter((p) => /Hint 3/.test(p));
+  writeFileSync(hintsPath, `${base}The hard step:\n${block(3)}\n`);
+  assert.deepEqual(hint3Problems(), []);
+  writeFileSync(hintsPath, `${base}The whole thing:\n${block(4)}\n`);
+  const problems = hint3Problems();
+  assert.equal(problems.length, 1);
+  assert.match(problems[0], /hints\.md, "## Hint 3": a code block of 4 lines \(at most 3\): give only the hardest step/);
+});
+
+test("every built-in example's hint 3 stays within the code-block limit", () => {
+  const root = join(PKG_ROOT, "examples");
+  const dirs = readdirSync(root).flatMap((d) => (d === "types" ? readdirSync(join(root, d)).map((t) => join(d, t)) : [d]));
+  for (const ex of dirs) {
+    const hints = parseHints(readFileSync(join(root, ex, "hints.md"), "utf8"));
+    assert.equal(hints.length, 3, ex);
+    assert.ok(longestCodeBlock(hints[2]) <= MAX_HINT3_CODE_LINES, `${ex}: hint 3 code block too long`);
+  }
+});
+
+test("the generation prompt says hint 3 is the hardest step, not the solution", () => {
+  const prompt = readFileSync(join(PKG_ROOT, "prompts", "generate.md"), "utf8");
+  assert.match(prompt, /`## Hint 3` \(the hardest step, and only that step\)/);
+  assert.match(prompt, /translate hint 3 line by line into a passing solution/);
+  assert.match(prompt, /code block in hint 3 has at most 3 lines/);
+  assert.doesNotMatch(prompt, /near-pseudocode/);
+  assert.match(builtInRules(prompt), /cut it down\s+to the hardest step/, "learn sees the self-check as a built-in rule");
 });

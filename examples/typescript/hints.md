@@ -8,4 +8,5 @@ count them in a `Map<string, number>`. Then sort the entries: compare the counts
 words.
 
 ## Hint 3
-`[...counts].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)).slice(0, limit)`
+Sort with one comparator: `b[1] - a[1]` compares the counts. When that is 0, compare the words
+with `<` and `>`, so that the order is the same on each machine.

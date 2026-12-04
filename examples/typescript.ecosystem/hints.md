@@ -7,5 +7,5 @@ Write each form as a `z.object`. Then combine them with `z.discriminatedUnion("t
 `safeParse` tells you if a value is valid, and it does not throw.
 
 ## Hint 3
-`export type Event = z.infer<typeof EventSchema>`. Loop with the index. Put a try/catch around
-`JSON.parse`, then call `EventSchema.safeParse(value)`. Push `result.data` or the index.
+`JSON.parse` throws on text that is not JSON. Put it in a `try`/`catch`, and treat that line as
+invalid. Then check the value with `EventSchema.safeParse`, which does not throw.

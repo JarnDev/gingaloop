@@ -7,5 +7,5 @@ Go through the list one time. Keep a count of each value that you saw before (a 
 `collections.Counter`). Each new number makes a pair with each earlier copy of its partner.
 
 ## Hint 3
-`seen = Counter(); total = 0; for x in nums: total += seen[target - x]; seen[x] += 1; return total`.
-You count the partners before you add `x`. This stops an element from making a pair with itself.
+Count the partners of `x` before you add `x` to the counter: `total += seen[target - x]`.
+If you add `x` first, `x` makes a pair with itself when `target == 2 * x`.
