@@ -114,7 +114,9 @@ export function parseClaudeCost(stdout) {
  */
 export function runClaude({ config, cwd, prompt, allowedTools, logFile, cont = false, usage = null, output = null }) {
   // Tools as separate arguments: a path with a comma or space must not split a rule.
-  const args = ["-p", prompt, "--permission-mode", "acceptEdits", "--allowedTools", ...allowedTools,
+  // --setting-sources user: the workspace's CLAUDE.md and .claude/settings.json hold the AI tutor rules
+  // for the user's own assistant ("never write the solution"); they must not reach the generator.
+  const args = ["-p", prompt, "--setting-sources", "user", "--permission-mode", "acceptEdits", "--allowedTools", ...allowedTools,
     "--disallowedTools", "WebFetch", "WebSearch", "--output-format", "json"];
   if (cont) args.push("--continue");
   if (config.claude.model) args.push("--model", config.claude.model);

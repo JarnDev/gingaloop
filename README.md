@@ -126,6 +126,9 @@ The workspace is a plain folder, separate from the tool (make it a git repo if y
   LESSONS.md         rules for the generator learned from your reviews (`ginga learn`)
   IMPROVEMENTS.md    problems a review traced to gingaloop itself, to report upstream
   INDEX.md           table of all challenges and their status (regenerated)
+  AGENTS.md          rules for AI assistants: tutor, don't solve (see "Using an AI assistant")
+  CLAUDE.md          imports AGENTS.md for Claude Code
+  .claude/           the Claude Code hook that enforces the rules (settings.json)
   challenges/        one folder per challenge, from `ginga daily` and `ginga new` alike
   profiles/          language profiles bootstrapped for languages without a built-in one
   .staging/          work in progress while Claude generates (failed attempts in _failed/)
@@ -364,6 +367,35 @@ To keep the key from breaking by accident:
 - the list of bug variants lives inside the lock too, so `challenge.json` doesn't spoil the
   common mistakes.
 
+## Using an AI assistant
+
+An AI assistant in your editor can solve a challenge in seconds, and then you learn nothing. So the
+workspace tells AI assistants to **tutor, not solve** (`aiTutor`, on by default):
+
+- **`AGENTS.md`** holds the rules. Codex, Cursor, Copilot's agent and most other AI coding tools read
+  it. **`CLAUDE.md`** imports it for Claude Code.
+- While a challenge is open, the assistant doesn't write or fix your code, edit the tests or README,
+  open `locked.bin`, or run `ginga hint`, `giveup` or `discard` for you. It explains concepts and
+  errors, asks questions about your code and helps with tools. When you ask for the answer, it points
+  you to `ginga hint` and `ginga giveup`: those are recorded, and AI help is not.
+- Once a challenge is solved or given up, the rules don't apply: full help, reviews, comparisons
+  with the reference.
+- For Claude Code there is also a hook (`.claude/settings.json`) that runs `ginga guard` before each
+  tool call. It blocks edits to an open challenge's files (NOTES.md excepted), reading `locked.bin`,
+  `ginga hint`, `giveup` and `discard`, and changes to the rules files. It needs `ginga` on your
+  `PATH`.
+
+ginga owns only the text between its `gingaloop:ai-tutor` markers and its own settings entries.
+Your text around them stays, and each command refreshes ginga's part. `ginga config set aiTutor
+false` removes ginga's parts.
+
+ginga's own Claude runs (generation, review) start with `--setting-sources user`, so these rules never
+reach them.
+
+Like the lock, this is **friction, not security**. You can tell your assistant to ignore the rules,
+a shell command can still write a file that the hook doesn't see, and a chat in your browser never
+reads them. The rules make the easy route honest, and cheating something you decide to do.
+
 ## Sandbox
 
 All generated code runs in a container, never on your machine. That includes your `ginga test` runs,
@@ -568,6 +600,7 @@ summary, never your code. See [CONTRIBUTING](https://github.com/JarnDev/gingaloo
 | `ginga doctor --prune [--all]` | remove images gingaloop built that no profile uses anymore (`--all`: every gingaloop image; official images are never touched) |
 | `ginga completion bash\|zsh` | shell completion: `source <(ginga completion zsh)` in your shell rc |
 | `ginga config [show\|get\|set\|unset]` | view or change `gingaloop.json` with type checks, e.g. `ginga config set claude.model opus`; `show` lists what you changed (`--all` every setting, `--json` for scripts) |
+| `ginga guard` | the Claude Code hook behind the AI tutor rules: reads a tool call on stdin, exit 2 blocks it (see "Using an AI assistant") |
 | `ginga validate [dir] [--examples]` | validate a challenge or the built-in examples |
 
 Every command has its own help: `ginga <command> --help` or `ginga help <command>`. Output is in
@@ -586,6 +619,7 @@ elsewhere it uses your newest open challenge (`review`: your newest unlocked one
   "stack": { "python": "mixed" },
   "domains": ["general"],
   "editor": null,
+  "aiTutor": true,
   "leveling": {
     "thresholds": [600, 1500, 3000, 5500, 9500, 16000, 26000, 42000, 68000],
     "basePoints": 100,
@@ -605,6 +639,7 @@ elsewhere it uses your newest open challenge (`review`: your newest unlocked one
 }
 ```
 
+`aiTutor` writes the AI assistant rules into the workspace (see "Using an AI assistant").
 `daily` holds the anchors and extras (set them with `ginga rotation anchor` and `ginga rotation
 extra`). `sync.auto` makes `daily` run `ginga sync` before and after it generates. `editor` is what `ginga open` runs (`null` → `$VISUAL`, `$EDITOR`, then `vi`). `claude.maxBudgetUsd`
 caps each Claude call (a generation makes one, plus one per retry); `null` means no cap.

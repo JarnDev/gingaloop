@@ -48,6 +48,8 @@ export const DEFAULT_CONFIG = Object.freeze({
   sync: { auto: false },
   // maxBudgetUsd: spending cap per Claude call (a generation makes 1 + retries calls); null = none.
   claude: { command: "claude", model: null, timeoutMinutes: 20, retries: 1, maxBudgetUsd: null },
+  // AGENTS.md + CLAUDE.md + a Claude Code hook: AI assistants in the workspace tutor, they don't solve.
+  aiTutor: true,
   sandbox: {
     engine: "docker", // docker | podman | none
     allowUnsandboxed: false, // must be true for engine "none"
@@ -188,6 +190,7 @@ export function loadConfig(ws) {
 // the schedule have their own commands, which validate them and keep the timer in sync.
 export const CONFIG_KEYS = {
   editor: "string?",
+  aiTutor: "boolean",
   "leveling.thresholds": "numbers",
   "leveling.basePoints": "number",
   "leveling.belowShare": "numbers",

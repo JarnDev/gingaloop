@@ -86,6 +86,15 @@ answers it). It goes to a "## Flags" section of NOTES.md, dated; nothing else ch
 any status). \`ginga review\` checks each flag against the README, tests and reference, and
 \`ginga learn\` weighs them with the review when it writes rules for future challenges.`,
 
+  guard: `ginga guard
+
+The Claude Code hook behind the AI tutor rules (aiTutor in gingaloop.json, on by default). Claude Code
+runs it before each Read, Edit, Write or Bash call in the workspace and passes the call as JSON on
+stdin. While a challenge is open, it blocks edits to the challenge's files (NOTES.md excepted) and
+reading locked.bin. It always blocks \`ginga hint\`, \`giveup\` and \`discard\` (the user's decisions),
+and changes to the rules files. Exit 2 blocks the call; anything else lets it run.
+Turn the rules off with \`ginga config set aiTutor false\`.`,
+
   review: `ginga review [id]
 
 Ask Claude (uses tokens) to review your solution against the reference, after it's unlocked. It runs
