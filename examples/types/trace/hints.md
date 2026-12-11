@@ -8,6 +8,6 @@ string, `+` joins strings. `-` always converts its operands to numbers. A `var` 
 for the whole loop.
 
 ## Hint 3
-Line 1 shows the lengths after both pushes changed `a` through `b`. Line 2 shows `"53"`, `2` and
-their `typeof` values. Line 3 calls three functions. All three read the same `i`, after the loop
-ended.
+Line 3 is the hardest. A `var` loop has one `i` for the whole loop. Each arrow function reads
+that `i` when it runs, not when it was made. So all three functions see the value of `i` after the
+loop ended.

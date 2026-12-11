@@ -8,5 +8,6 @@ combinations. Then test each kind of invalid text: empty, unknown unit, out of o
 with a space, with a missing number. Check the error message, not only the exception type.
 
 ## Hint 3
-`parse_duration("30m1h")`, `parse_duration("1h2h")` and `parse_duration("")` must raise.
-`parse_duration("1m") == 60` and `parse_duration("1s") == 1` check the weights.
+Most bugs hide in the rules for order and repeats. Test a text with its units out of order, such
+as `"30m1h"`, and a text with one unit twice, such as `"1h2h"`. Test each unit alone, so that a
+wrong weight shows.

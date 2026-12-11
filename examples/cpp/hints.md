@@ -7,5 +7,6 @@ Read `s` one time. Put each word into a vector as a `std::string_view`, and skip
 spaces. Then make the result from the vector, from the last word to the first.
 
 ## Hint 3
-`while (i < n) { skip spaces; j = i; advance j while s[j] != ' '; if (j > i) words.push_back(s.substr(i, j - i)); i = j; }`
-then append words in reverse with `" "` between them.
+A sequence of spaces makes empty words. Push a word only when it has at least one character
+(`j > i`). Example: `"a  b"` has 2 words, not 3. `s` is a `std::string_view`, so
+`s.substr(i, j - i)` does not copy the characters.

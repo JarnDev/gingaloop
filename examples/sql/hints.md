@@ -8,5 +8,6 @@ you filter on `status`. A `WHERE` condition on the right-hand table runs after t
 the customers without a match again.
 
 ## Hint 3
-Put `o.status = 'paid'` in the `ON` clause. Count `o.id`, not `*`. Put the sum in
-`COALESCE(..., 0)`. Use `GROUP BY c.id, c.name`.
+Put the `status` condition in the `ON` clause, not in `WHERE`. Then a customer without paid
+orders still has a row, with `NULL` values on the order side. For that row, `COUNT(o.id)` is 0,
+but `COUNT(*)` is 1.

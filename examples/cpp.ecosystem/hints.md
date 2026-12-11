@@ -8,5 +8,6 @@ First check each interval, and throw for an invalid one. Then remove the empty i
 interval, extend the last kept interval. If not, keep the next interval as a new one.
 
 ## Hint 3
-`std::ranges::sort(v, {}, &Interval::start);` then
-`if (!out.empty() && iv.start <= out.back().end) out.back().end = std::max(out.back().end, iv.end); else out.push_back(iv);`
+The merge step needs `std::max`: `out.back().end = std::max(out.back().end, iv.end);`.
+An interval can be completely inside the last kept interval. Example: `[1, 10]` and then `[2, 3]`
+merge to `[1, 10]`, not to `[1, 3]`.

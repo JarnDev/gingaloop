@@ -7,4 +7,5 @@ Keep one flag: "is the current character in a word?". A word starts when the cha
 space and the flag is off.
 
 ## Hint 3
-`for (; *s; s++) { if (isspace((unsigned char)*s)) in_word = 0; else if (!in_word) { in_word = 1; count++; } }`
+Count a word at its first character, not at its end. Then the last word needs no special
+step after the loop. Cast each character to `unsigned char` before you call `isspace`.
