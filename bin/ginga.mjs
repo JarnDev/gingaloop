@@ -14,7 +14,7 @@ Usage: ginga <command> [args] [--workspace DIR]
 Setup
   init [dir]                 create a workspace (asks for rotation + time)
   doctor [--pull|--prune [--all]]   check setup; pre-pull images, or remove stale built ones
-  config [get|set|unset <key> [value]]   view or change gingaloop.json (model, budget, editor…)
+  config [get|set|unset <key> [value]]   view or change gingaloop.json (model, budget, editor, aiTutor…)
   completion bash|zsh        shell completion: source <(ginga completion zsh)
   rotation [list|set|add|remove <langs> | mode random|ordered | anchor … | extra …]   the daily's languages, order, anchors, extras
   stack [<lang> basics|mixed|ecosystem]   standard library only, or also pinned libraries (pandas…)
@@ -51,6 +51,7 @@ Workspace repo (plain git, no Claude tokens)
 Authoring
   validate [dir] [--examples]  solution passes, starter fails, every bug caught
   sandbox run --lang L [--dir D] [--cwd C] [--target T] [--impl I --tests S] -- <cmd>
+  guard                      Claude Code hook: blocks AI edits to open challenges (reads the call on stdin)
 
 [id] defaults to your newest open challenge. \`ginga <command> --help\` (or \`ginga help <command>\`) for details.
 Only daily, new, lang add, review and learn use Claude (tokens); everything else is local. Docs: README.md`;
@@ -59,7 +60,7 @@ const commands = {
   init: cli.cmdInit, new: cli.cmdNew, daily: cli.cmdDaily, test: cli.cmdTest, hint: cli.cmdHint,
   done: cli.cmdDone, giveup: cli.cmdGiveup, discard: cli.cmdDiscard, flag: cli.cmdFlag, rank: cli.cmdRank, list: cli.cmdList,
   validate: cli.cmdValidate, sandbox: cli.cmdSandbox, lang: cli.cmdLang, rotation: cli.cmdRotation, stack: cli.cmdStack, domains: cli.cmdDomains, coverage: cli.cmdCoverage, open: cli.cmdOpen, pause: cli.cmdPause, resume: cli.cmdResume, timer: cli.cmdTimer, schedule: cli.cmdSchedule,
-  doctor: cli.cmdDoctor, review: cli.cmdReview, learn: cli.cmdLearn, commit: cli.cmdCommit, push: cli.cmdPush, sync: cli.cmdSync, repo: cli.cmdRepo, config: cli.cmdConfig, completion: cli.cmdCompletion,
+  doctor: cli.cmdDoctor, review: cli.cmdReview, learn: cli.cmdLearn, commit: cli.cmdCommit, push: cli.cmdPush, sync: cli.cmdSync, repo: cli.cmdRepo, config: cli.cmdConfig, completion: cli.cmdCompletion, guard: cli.cmdGuard,
 };
 
 const { values, positionals, tokens } = parseArgs({

@@ -2,6 +2,7 @@
 // Both are derived from progress.jsonl + challenges/, and rewritten after every change.
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { writeAiTutor } from "./aitutor.mjs";
 import { listChallenges, writeIndex } from "./challenges.mjs";
 import { coverageCounts, unlockedAreas } from "./coverage.mjs";
 import { streakState } from "./levels.mjs";
@@ -186,4 +187,5 @@ export function writeDashboard(ws, config = loadConfig(ws)) {
 export function refreshViews(ws) {
   writeIndex(ws);
   writeDashboard(ws);
+  writeAiTutor(ws, loadConfig(ws));
 }

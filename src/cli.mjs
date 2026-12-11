@@ -18,6 +18,7 @@ import { appendEvent, challengeStatus, eventDate, readEvents, withoutDiscarded }
 import { gradeTarget, materialize, readManifest, validateTree } from "./runner.mjs";
 import { TYPE_IDS, choosePortSource, eligibleTypes, pickType, typeInfo } from "./types.mjs";
 import { builtImages, engineAvailable, ensureImage, imagePresent, imageRef, makeTempDir, removeDir, removeImages, runInSandbox } from "./sandbox.mjs";
+import { guardDecision, writeAiTutor } from "./aitutor.mjs";
 import { refreshViews } from "./dashboard.mjs";
 import { allAreas, coverageCounts, findArea, pickArea, unlockedAreas } from "./coverage.mjs";
 import { STACK_MODES, hasEcosystem, pickStack, profileForStack, stackMode } from "./stacks.mjs";
@@ -1134,6 +1135,32 @@ export async function cmdConfig(positionals, opts) {
   if (key === "sandbox.engine" && value === "none" && !next.sandbox.allowUnsandboxed) {
     console.log("Note: engine none also needs `ginga config set sandbox.allowUnsandboxed true` (code then runs on your machine).");
   }
+  if (key === "aiTutor") {
+    writeAiTutor(ws, loadConfig(ws));
+    console.log(shown
+      ? "AI tutor rules are on: AGENTS.md, CLAUDE.md and the Claude Code hook in .claude/settings.json."
+      : "AI tutor rules are off: gingaloop's parts of AGENTS.md, CLAUDE.md and .claude/settings.json are removed.");
+  }
+}
+
+/**
+ * `ginga guard`: the Claude Code PreToolUse hook (.claude/settings.json). Reads the tool call as JSON on
+ * stdin; exit 2 with a reason on stderr blocks it, exit 0 lets it run. Any error lets the call run: the
+ * hook must never break the user's assistant.
+ */
+export async function cmdGuard() {
+  let block = null;
+  try {
+    const chunks = [];
+    for await (const c of process.stdin) chunks.push(c);
+    block = guardDecision(JSON.parse(Buffer.concat(chunks).toString("utf8") || "{}")).block;
+  } catch {
+    block = null;
+  }
+  if (block) {
+    process.stderr.write(`${block}\n`);
+    process.exit(2);
+  }
 }
 
 /**
@@ -1607,7 +1634,7 @@ export async function cmdReview(positionals, opts) {
   try {
     out = await new Promise((resolvePromise, reject) => {
       const child = spawn(config.claude.command, [
-        "-p", prompt, "--permission-mode", "acceptEdits",
+        "-p", prompt, "--setting-sources", "user", "--permission-mode", "acceptEdits",
         "--allowedTools", "Read", "Glob", "Grep", "Write", `Bash(${prefix}:*)`,
         "--disallowedTools", "WebFetch", "WebSearch", "--output-format", "json",
         ...(config.claude.model ? ["--model", config.claude.model] : []),
