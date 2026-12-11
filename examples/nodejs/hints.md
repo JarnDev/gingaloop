@@ -6,5 +6,5 @@ For most files, the number of `\n` bytes is the correct answer. For which type o
 Buffers. Count the newline bytes in each chunk. Also keep the LAST byte that you read.
 
 ## Hint 3
-`count += number of 0x0a bytes in chunk` (loop with `chunk.indexOf(10, from)`). After the loop:
-`if (sawAnyByte && lastByte !== 10) count++`.
+A file that does not end with a newline has one more line than its newline count. So after the
+loop, add 1 if the file is not empty and its last byte is not `0x0a`. An empty file has 0 lines.

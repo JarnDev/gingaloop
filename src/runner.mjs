@@ -181,6 +181,15 @@ function hasHeadings(text, headings) {
   return headings.filter((h) => !new RegExp(`^##\\s+${h}`, "im").test(text));
 }
 
+/** Hint 3 gives the hardest step, not the solution: its code blocks stay this short. */
+export const MAX_HINT3_CODE_LINES = 3;
+
+/** Non-empty lines in the longest fenced code block of a text (0 without one). */
+export function longestCodeBlock(text) {
+  const blocks = [...String(text).matchAll(/^[ \t]*```[^\n]*\n([\s\S]*?)^[ \t]*```/gm)];
+  return Math.max(0, ...blocks.map((b) => b[1].split("\n").filter((l) => l.trim()).length));
+}
+
 /** Longest sentence the validator accepts in README.md's contract sections (the prompt asks for 20–25 words). */
 export const MAX_SENTENCE_WORDS = 30;
 
@@ -429,8 +438,18 @@ export function staticProblems(dir) {
   }
   const hintsPath = join(dir, "hints.md");
   if (!existsSync(hintsPath)) problems.push("hints.md is missing");
-  else if (parseHints(readFileSync(hintsPath, "utf8")).length < 3) {
-    problems.push('hints.md: needs 3 hints as "## Hint 1", "## Hint 2", "## Hint 3"');
+  else {
+    const hints = parseHints(readFileSync(hintsPath, "utf8"));
+    if (hints.length < 3) problems.push('hints.md: needs 3 hints as "## Hint 1", "## Hint 2", "## Hint 3"');
+    else {
+      const lines = longestCodeBlock(hints[2]);
+      if (lines > MAX_HINT3_CODE_LINES) {
+        problems.push(
+          `hints.md, "## Hint 3": a code block of ${lines} lines (at most ${MAX_HINT3_CODE_LINES}): ` +
+          "give only the hardest step, not the solution",
+        );
+      }
+    }
   }
   for (const d of ["starter", "tests", "solution"]) {
     if (!nonEmptyDir(join(dir, d))) problems.push(`${d}/ is missing or empty`);

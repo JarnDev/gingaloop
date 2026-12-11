@@ -8,5 +8,6 @@ Make the `Map` and the id counter inside `buildApp()`. Check the bodies with a z
 `reply.code()`.
 
 ## Hint 3
-`app.post("/todos", (req, reply) => { const r = Schema.safeParse(req.body); if (!r.success) return reply.code(400).send({ error: "invalid body" }); … return reply.code(201).send(todo); })`,
-and find a todo with `store.get(Number(req.params.id))`.
+`req.params.id` is a string, and `Map` keys `1` and `"1"` are different keys. Convert the id
+with `Number(...)` before `store.get`. After an error reply, `return` the result of
+`reply.code(400).send(...)`, so that the handler stops.

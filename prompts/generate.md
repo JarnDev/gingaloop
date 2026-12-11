@@ -91,7 +91,18 @@ Do not mention the reference solution, the bug variants or the hints' content in
 
 ## hints.md
 Exactly three sections: `## Hint 1` (a nudge: what to notice), `## Hint 2` (the approach),
-`## Hint 3` (near-pseudocode, still not the code).
+`## Hint 3` (the hardest step, and only that step).
+
+After hint 3 the user can still give up and read the solution, so hint 3 must not be the solution:
+- Hint 3 makes concrete the one step that people get stuck on. It can show one formula or one line
+  of code. A code block in hint 3 has at most 3 lines; the validator rejects a longer one.
+- At least one essential part stays with the user: the loop, the edge cases, or how the result is
+  put together. Do not list the steps of the solution in order.
+- The test: if a reader can translate hint 3 line by line into a passing solution, it says too much.
+- By type: fix-the-bug says where the bug is and why it is wrong, not the corrected code. refactor
+  and extend name the construct or idea to use, not the rewrite. write-the-tests names the
+  behaviors and inputs to test, not the expected values. trace explains the rule behind the hardest
+  line, not output values.
 
 ## solution/EXPLANATION.md
 Sections with these exact headings:
@@ -182,7 +193,8 @@ test names and failure messages. Code, identifiers, file names and technical nam
    forbid examples that give a test away (write-the-tests), use the exact wording of rule 4 instead.
 
 Before you finish, read README.md and hints.md once more against these rules and fix each sentence
-that breaks one.
+that breaks one. Then read hint 3 alone: if typing it into the editor passes the tests, cut it down
+to the hardest step.
 
 # Profile conventions for {{LANG}} (follow them)
 {{CONVENTIONS}}

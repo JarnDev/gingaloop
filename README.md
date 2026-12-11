@@ -495,6 +495,7 @@ Nothing reaches your workspace unless it passes the validator:
   that is subtly wrong (a regex instead of a loop, a different data structure);
 - the README, hints and explanation have all their sections;
 - no sentence in the README's contract sections is longer than 30 words (see below);
+- hint 3 has no code block longer than 3 lines (see below);
 - it isn't a repeat: the slug and title are compared with **every** past challenge in that language
   (exact and near-exact matches, ignoring plurals, word order and filler words). The generator also
   sees that full list up front. Review challenges are exempt, since they revisit a topic on purpose.
@@ -529,6 +530,12 @@ The validator checks the length rule with a margin (it rejects more than 30 word
 `ginga review` quotes each sentence a reader can take two ways. These are rules *based on* STE, in
 gingaloop's own words: STE's approved dictionary belongs to ASD, so challenges don't claim to be
 STE-compliant.
+
+The three hints go from a nudge (what to notice) to the approach, and then to **the hardest step
+only**. Hint 3 never gives the whole solution: at least one essential part (the loop, the edge
+cases, how the result is put together) stays with you, so giving up and reading the solution still
+teaches you something. The validator rejects a hint 3 with a code block longer than 3 lines, and
+`ginga review` says when a hint 3 gave the solution away.
 
 ## Learning from reviews
 

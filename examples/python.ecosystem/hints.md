@@ -7,5 +7,5 @@ Filter with a boolean mask on `status`. Then use `groupby("customer")["amount"].
 NaN by default. Remove the totals that are 0 or less. To rank, sort by two keys in one call.
 
 ## Hint 3
-`totals.reset_index().sort_values(["amount", "customer"], ascending=[False, True], kind="stable")`,
-then `.head(n)` and build the tuples with `round(float(total), 2)`.
+Call `reset_index()` first, so that `customer` is a column and not the index. Then sort in one
+call with two keys: `sort_values(["amount", "customer"], ascending=[False, True])`.

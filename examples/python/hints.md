@@ -8,5 +8,5 @@ time the character changes, and one more time at the end. To decode, read one ch
 ALL the digits after it.
 
 ## Hint 3
-Decode loop: `i` points at a character; `j = i + 1`; advance `j` while `encoded[j].isdigit()`;
-the count is `int(encoded[i+1:j])` (error if empty or zero); append `char * count`; `i = j`.
+A count can have more than one digit: `a12` is 12 `a` characters. After a character, read digits
+until a character is not a digit (`str.isdigit()`). An empty count or a count of 0 is an error.
