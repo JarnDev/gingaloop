@@ -105,8 +105,23 @@ After hint 3 the user can still give up and read the solution, so hint 3 must no
   line, not output values.
 
 ## solution/EXPLANATION.md
+The user reads this file to learn, often after giving up. Write it for a reader who does not know
+the rules of the language yet. Do not only state what happens: say why it happens.
+- Define each language rule the first time you use it. Do not write "as usual" or "of course".
+- For each tricky step, say three things: what happens, the rule that makes it happen, and why the
+  obvious wrong reading fails. Example: "`x[1:3]` takes indexes 1 and 2, not 3. The stop index is
+  excluded, so the slice has 3 − 1 = 2 items."
+- When positions, sharing or order matter, draw the state in a small text picture (indexes, two
+  names that point to one object, the stack of calls).
+- Length is not a problem here: use more short sentences, not fewer explanations.
+
 Sections with these exact headings:
-- `## Approach`: the idea and why it works, with a short traced example (step by step).
+- `## Approach`: the idea and why it works, with a short traced example (step by step). Each step
+  of the trace says why, not only what.
+- `## Under the hood`: one entry for each language or library mechanism the solution depends on
+  (how a slice index works, what `+=` does to a list, how a hash map orders keys, when memory is
+  freed). For each, explain how it works underneath, why the language works this way, and the
+  wrong mental model it replaces. Show one small input and its result for each.
 - `## Complexity`: time and space, and why.
 - `## Alternatives`: at least two other approaches and why this one was chosen.
 - `## Common bugs`: the mistakes people make here (these match bugs/), and which test catches each.

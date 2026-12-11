@@ -109,4 +109,5 @@ test("ginga review: the prompt points at the user's notes and asks for a verdict
   assert.match(prompt, /ASD-STE100/, "and checks the README against the writing rules");
   assert.match(prompt, /^--setting-sources\nuser$/m, "the workspace's AI tutor rules don't reach the reviewer");
   assert.match(prompt, /hint 3 must give only the hardest step/, "and checks that hint 3 does not give the solution away");
+  assert.match(prompt, /EXPLANATION.md must teach a reader who does not know the language rules yet/, "and checks that the explanation says why");
 });
