@@ -101,3 +101,21 @@ test("the generation prompt says hint 3 is the hardest step, not the solution", 
   assert.doesNotMatch(prompt, /near-pseudocode/);
   assert.match(builtInRules(prompt), /cut it down\s+to the hardest step/, "learn sees the self-check as a built-in rule");
 });
+
+test("the validator requires '## Under the hood' in EXPLANATION.md", () => {
+  const dir = join(tmp, "uth");
+  cpSync(join(PKG_ROOT, "examples", "python"), dir, { recursive: true });
+  const expl = join(dir, "solution", "EXPLANATION.md");
+  const uthProblems = () => staticProblems(dir).filter((p) => /Under the hood/.test(p));
+  assert.deepEqual(uthProblems(), []);
+  writeFileSync(expl, readFileSync(expl, "utf8").replace(/## Under the hood[\s\S]*?(?=## Complexity)/, ""));
+  assert.deepEqual(uthProblems(), ['EXPLANATION.md: missing "## Under the hood" section']);
+});
+
+test("the generation prompt asks the explanation to teach the why, for a reader new to the rules", () => {
+  const prompt = readFileSync(join(PKG_ROOT, "prompts", "generate.md"), "utf8");
+  assert.match(prompt, /a reader who does not know\s+the rules of the language yet/);
+  assert.match(prompt, /why the\s+obvious wrong reading fails/);
+  assert.match(prompt, /`## Under the hood`/);
+  assert.match(readFileSync(join(PKG_ROOT, "prompts", "types", "trace.md"), "utf8"), /the wrong reading/);
+});
