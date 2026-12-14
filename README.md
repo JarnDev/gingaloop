@@ -378,6 +378,9 @@ workspace tells AI assistants to **tutor, not solve** (`aiTutor`, on by default)
   open `locked.bin`, or run `ginga hint`, `giveup` or `discard` for you. It explains concepts and
   errors, asks questions about your code and helps with tools. When you ask for the answer, it points
   you to `ginga hint` and `ginga giveup`: those are recorded, and AI help is not.
+- It explains a library feature in general terms, without saying which one solves the open
+  challenge. If a full answer would give the challenge's key step, it leaves that part out and says
+  so. It checks the challenge status first, also for a question that needs no tool.
 - Once a challenge is solved or given up, the rules don't apply: full help, reviews, comparisons
   with the reference.
 - For Claude Code there is also a hook (`.claude/settings.json`) that runs `ginga guard` before each
@@ -530,6 +533,12 @@ The validator checks the length rule with a margin (it rejects more than 30 word
 `ginga review` quotes each sentence a reader can take two ways. These are rules *based on* STE, in
 gingaloop's own words: STE's approved dictionary belongs to ASD, so challenges don't claim to be
 STE-compliant.
+
+The README doesn't suggest how to solve the problem: it names a data structure or library tool
+only when the contract needs it (a signature, an accepted return type), never "the `collections`
+module has a tool for this". Choosing the tool is often what the challenge trains, so the hints
+give it: hint 1 says what matters about the data (only the counts, the order), and hint 2 names the
+tool and why it fits. When the practice area is one exact tool, the README can say "Use X."
 
 The three hints go from a nudge (what to notice) to the approach, and then to **the hardest step
 only**. Hint 3 never gives the whole solution: at least one essential part (the loop, the edge

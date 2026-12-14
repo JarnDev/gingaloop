@@ -1627,6 +1627,8 @@ export async function cmdReview(positionals, opts) {
     "contradicts the tests, check it against README.md, tests/ and solution/, and add a section '## About the challenge' " +
     "saying for each point whether it holds and why. README.md follows writing rules based on ASD-STE100 (short sentences, " +
     "one word for one meaning, exact quantities): in that section, also quote each sentence a reader can take two ways. " +
+    "README.md must not suggest a data structure or tool that the contract does not need (\"the collections module " +
+    "has a tool for this\"): quote each such sentence in that section too. " +
     "hints.md: hint 3 must give only the hardest step, not the solution. If a reader can translate hint 3 line by line " +
     "into a passing solution, say so in '## About the challenge' (add the section if it is not there). " +
     "solution/EXPLANATION.md must teach a reader who does not know the language rules yet: each tricky step says why, " +
