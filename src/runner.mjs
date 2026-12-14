@@ -432,7 +432,7 @@ export function staticProblems(dir) {
   if (!existsSync(expl)) problems.push("solution/EXPLANATION.md is missing");
   else {
     const missing = hasHeadings(readFileSync(expl, "utf8"), [
-      "Approach", "Complexity", "Alternatives", "Common bugs", "Level up",
+      "Approach", "Under the hood", "Complexity", "Alternatives", "Common bugs", "Level up",
     ]);
     for (const h of missing) problems.push(`EXPLANATION.md: missing "## ${h}" section`);
   }

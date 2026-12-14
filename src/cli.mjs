@@ -1628,7 +1628,10 @@ export async function cmdReview(positionals, opts) {
     "saying for each point whether it holds and why. README.md follows writing rules based on ASD-STE100 (short sentences, " +
     "one word for one meaning, exact quantities): in that section, also quote each sentence a reader can take two ways. " +
     "hints.md: hint 3 must give only the hardest step, not the solution. If a reader can translate hint 3 line by line " +
-    "into a passing solution, say so in '## About the challenge' (add the section if it is not there).";
+    "into a passing solution, say so in '## About the challenge' (add the section if it is not there). " +
+    "solution/EXPLANATION.md must teach a reader who does not know the language rules yet: each tricky step says why, " +
+    "and '## Under the hood' explains each mechanism the solution depends on. In '## About the challenge', name each " +
+    "step that states a result without the reason.";
   console.log(paint.dim("Asking Claude for a review (it can run the tests in the sandbox) …"));
   let out;
   try {

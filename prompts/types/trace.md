@@ -22,3 +22,6 @@ tests/              # harness: runs program/ in the sandbox and compares its std
   the same mechanism, NOT this program), `## Constraints` ("don't run it: the point is to read it").
 - The starter fails; the solution passes; each bug answer fails on the line it gets wrong.
 - bug kinds can be "misread" (alternative bugs are not required for this type).
+- EXPLANATION.md: for each tricky line, give the rule of the language behind it, the wrong reading
+  (the one a bug answer uses), and why the language has this rule. Draw the state when it helps:
+  the list with its indexes, or two names that point to one object.

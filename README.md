@@ -212,8 +212,8 @@ challenges/2026-10-02-c-ring-buffer/
 ```
 
 After `ginga done` or `ginga giveup`, `locked.bin` is replaced by `solution/` (with `EXPLANATION.md`:
-the approach, a traced example, complexity, alternatives, the common bugs, language idioms and two
-"level up" follow-ups), `bugs/` (the typical mistakes the tests catch) and `hints.md`. Types that hand
+the approach, a traced example, what happens under the hood and why, complexity, alternatives, the
+common bugs, language idioms and two "level up" follow-ups), `bugs/` (the typical mistakes the tests catch) and `hints.md`. Types that hand
 you code (fix-the-bug, refactor, extend, debug-from-symptom, optimize) also get `original/`, the code
 as you received it, so `ginga review` judges your fix or change against it instead of reviewing the
 result as if you had written it from scratch.
@@ -536,6 +536,15 @@ only**. Hint 3 never gives the whole solution: at least one essential part (the 
 cases, how the result is put together) stays with you, so giving up and reading the solution still
 teaches you something. The validator rejects a hint 3 with a code block longer than 3 lines, and
 `ginga review` says when a hint 3 gave the solution away.
+
+The explanation teaches; it doesn't only state results. It is written for a reader who doesn't
+know the language rule yet: each tricky step says what happens, the rule behind it, and why the
+obvious wrong reading fails ("`x[1:3]` takes indexes 1 and 2, not 3: the stop index is excluded").
+A `## Under the hood` section explains each mechanism the solution depends on (how a slice index
+works, what `+=` does to a list, why a closure sees the final value of a loop variable), why the
+language works that way, and the wrong mental model it replaces, often with a small drawing of the
+memory or the indexes. The validator requires the section, and `ginga review` names each step that
+states a result without the reason.
 
 ## Learning from reviews
 

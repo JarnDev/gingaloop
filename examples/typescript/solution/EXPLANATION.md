@@ -12,6 +12,53 @@ Two phases:
 Trace for `"b a c b a"`: counts `b→2, a→2, c→1` (insertion order b, a, c). The sort compares `b` and
 `a` with equal counts, so the tie-break puts `a` first: `[a,2], [b,2], [c,1]`.
 
+## Under the hood
+
+**A comparator returns a sign, and `||` joins two comparators.** `sort` calls your function with two
+entries, `x` and `y`. A negative result means `x` goes first. A positive result means `y` goes
+first. `0` means "equal": the two entries keep the order they had. So `countB - countA` is
+positive when `y` has the higher count, which puts the higher count first:
+
+```
+entries:  [b,2]  [a,2]  [c,1]
+compare [b,2] and [a,2]:  2 - 2 = 0   -> tie, keep order (b first)
+compare [c,1] and [a,2]:  2 - 1 = 1   -> positive, so [a,2] goes before [c,1]
+```
+
+`0 || x` is `x`, and any other number stays as it is. So `countB - countA || tieBreak` runs the
+tie-break only when the counts are equal. Without it, JavaScript keeps ties in the order the
+entries had before the sort (the sort is stable). For `"b a c b a"` that gives `b` before `a`:
+
+```js
+[...counts].sort(([, x], [, y]) => y - x)   // [["b",2], ["a",2], ["c",1]]
+[...counts].sort(cmpWithTieBreak)           // [["a",2], ["b",2], ["c",1]]
+```
+
+A wrong mental model is "`sort()` knows how to sort my tuples". Without a comparator, `sort`
+converts each item to a string and compares text, so `[10, 9, 1].sort()` gives `[1, 10, 9]`.
+
+**A `Map` remembers insertion order.** `new Map()` stores entries in the order of the first
+`set` for each key. A later `set` for an existing key changes the value and keeps the position.
+The spread `[...counts]` reads the entries in that order and makes a new array of
+`[word, count]` pairs. For `"b a c b a"` the pairs are `[b,2]`, `[a,2]`, `[c,1]`, the order in
+which the words first appeared. That order is the starting point of the sort, and it is why the
+missing tie-break fails on ties: `b` appeared before `a`. `counts.get(word) ?? 0` gives `0` for a
+word that is not in the map yet, so the first `set` stores `1`.
+
+**`matchAll` and the `g` flag.** The pattern `[a-z']+` matches the longest run of letters and
+apostrophes that starts at the current position. The `g` flag tells the engine to continue after
+each match and find all of them. `matchAll` needs this flag and throws a `TypeError` without it.
+The class `[a-z]` has only lowercase letters, so the code calls `toLowerCase()` first:
+
+```js
+"THE cat".matchAll(/[a-z']+/g)               // matches: "cat"
+"THE cat".toLowerCase().matchAll(/[a-z']+/g) // matches: "the", "cat"
+"don't stop, don't!".match(/[a-z']+/g)       // ["don't", "stop", "don't"]
+```
+
+Each match is an array. Its first item, `match[0]`, is the matched text. The destructuring
+`for (const [word] of ...)` takes that first item.
+
 ## Complexity
 
 Counting is O(n) in the text length. Sorting the k distinct words is O(k log k). Memory is O(k).
