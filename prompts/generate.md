@@ -89,9 +89,21 @@ Sections, in this order, with these exact headings:
 
 Do not mention the reference solution, the bug variants or the hints' content in README.md.
 
+README.md does not suggest how to solve the problem. Choosing the data structure or the library
+tool is often the skill that the challenge trains, and the hints give it only when the user asks:
+- Name a data structure, library tool or algorithm in README.md only when the contract needs it: a
+  signature, an accepted input or return type ("a `Counter` is a `dict`, so the function can
+  return one" is a contract point).
+- Do not hint at a tool: no "the `collections` module has a tool for this task", no "a heap helps".
+- Exception: if the practice area is one exact tool (not a family of tools), README.md can say
+  "Use X." plainly. If the area names several tools, README.md does not say which one fits.
+
 ## hints.md
 Exactly three sections: `## Hint 1` (a nudge: what to notice), `## Hint 2` (the approach),
 `## Hint 3` (the hardest step, and only that step).
+- When the user must choose a data structure or tool, hint 1 describes the shape of the data that
+  matters (only the counts, the order, the positions, the most recent item) without naming one.
+  Hint 2 names the data structure or tool and says why it fits this problem.
 
 After hint 3 the user can still give up and read the solution, so hint 3 must not be the solution:
 - Hint 3 makes concrete the one step that people get stuck on. It can show one formula or one line

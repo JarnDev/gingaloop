@@ -142,3 +142,9 @@ test("ginga's own Claude runs load user settings only, never the workspace's tut
   await runClaude({ config: { claude: { command: fake, timeoutMinutes: 1 } }, cwd: dir, prompt: "hi", allowedTools: ["Read"], logFile: join(dir, "log") });
   assert.match(readFileSync(argsFile, "utf8"), /^--setting-sources\nuser$/m);
 });
+
+test("the tutor rules: status check before any answer, general concepts only, the key step left out", () => {
+  assert.match(AGENTS_TEXT, /also for a question that needs no other tool/);
+  assert.match(AGENTS_TEXT, /Do not say which of them solves the open challenge/);
+  assert.match(AGENTS_TEXT, /gives the key step of the open challenge, leave that\s+part out/);
+});

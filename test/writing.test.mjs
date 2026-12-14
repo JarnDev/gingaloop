@@ -62,6 +62,14 @@ test("the writing rules are in the generation prompt, inside what learn treats a
   assert.match(rules, /more than 30 words/, "the prompt states the validator's limit");
 });
 
+test("the generation prompt keeps tool suggestions out of the README and in hints 1 and 2", () => {
+  const prompt = readFileSync(join(PKG_ROOT, "prompts", "generate.md"), "utf8");
+  assert.match(prompt, /README\.md does not suggest how to solve the problem/);
+  assert.match(prompt, /no "the `collections` module has a tool for this task"/, "the phrase that started this");
+  assert.match(prompt, /If the area names several tools, README\.md does not say which one fits/);
+  assert.match(prompt, /Hint 2 names the data structure or tool and says why it fits/);
+});
+
 test("longestCodeBlock counts the non-empty lines of the longest fenced block", () => {
   assert.equal(longestCodeBlock("no code, only `inline`"), 0);
   assert.equal(longestCodeBlock("```\na\n\nb\n```\ntext\n```js\n1\n2\n3\n```"), 3);

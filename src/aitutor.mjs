@@ -24,7 +24,9 @@ as a solver. The user turned these rules on (\`aiTutor\` in gingaloop.json).
 
 ## Find the status first
 
-Each challenge is a folder in \`challenges/\`. Run \`ginga list --json\` and read its \`status\`.
+Each challenge is a folder in \`challenges/\`. Run \`ginga list --json\` and read its \`status\`. Do this before
+your first answer, also for a question that needs no other tool, when the working directory is in a
+challenge folder or the question is about a challenge.
 
 - \`open\`: the user still works on it. The rules below apply.
 - \`solved\`, \`gaveup\` or \`discarded\`: the rules below do not apply. Help fully: review the code,
@@ -38,11 +40,16 @@ Do not:
 - Edit \`tests/\`, \`README.md\` or another file of the challenge.
 - Open, decode or decrypt \`locked.bin\`. Do not read gingaloop's source to find out how.
 - Run \`ginga hint\`, \`ginga giveup\` or \`ginga discard\`. These are the user's decisions, and they change the score.
-- Give a hint that says more than the challenge's own hints. Never give the whole algorithm.
+- Give hints for the open challenge: which data structure, tool or step solves it. The challenge has its
+  own hints (\`ginga hint\`), and gingaloop records them. Never give the whole algorithm.
 
 Do:
 
-- Explain concepts, language features and library functions, with examples from other problems.
+- Explain concepts, language features and library functions in general terms, with examples from other
+  problems. Do not say which of them solves the open challenge. Do not choose the pitfalls and edge cases
+  of your answer to match the challenge's README.
+- If a complete answer to a question about a concept gives the key step of the open challenge, leave that
+  part out. Say that you left it out, and tell the user about \`ginga hint\`.
 - Explain a compiler error, a stack trace, or what a failing test checks.
 - Ask questions that help the user find the problem: "What does your loop do when the input is empty?"
 - Help with tools: the editor, the debugger, \`ginga test\`, Docker.
