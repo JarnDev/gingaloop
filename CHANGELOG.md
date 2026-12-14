@@ -1,5 +1,37 @@
 # Changelog
 
+## 0.12.0 (2026-12-14)
+
+- **AI assistants in the workspace tutor, they don't solve** (`aiTutor`, on by default). The
+  workspace gets `AGENTS.md` (read by Codex, Cursor, Copilot's agent and most others) and `CLAUDE.md`
+  (imports it for Claude Code). While a challenge is open, the assistant explains and asks questions
+  but doesn't write your code; once it's solved or given up, it helps fully. It checks the challenge
+  status before any answer, explains library features in general terms without saying which one
+  solves the open challenge, and leaves out the key step (pointing to `ginga hint`) when a full
+  answer would give it. For Claude Code, a hook runs the new `ginga guard` and blocks edits to an
+  open challenge, reading `locked.bin`, and `ginga hint`/`giveup`/`discard`. ginga owns only its
+  marked parts of those files; `ginga config set aiTutor false` removes them.
+- ginga's own Claude runs start with `--setting-sources user`, so the workspace's rules never reach
+  generation or review.
+- **Explanations teach the why.** `EXPLANATION.md` is written for a reader who doesn't know the
+  language rule yet: each tricky step says what happens, the rule behind it, and why the obvious
+  wrong reading fails. A new required `## Under the hood` section explains each mechanism the
+  solution depends on, why the language works that way, and the wrong mental model it replaces.
+  Trace challenges explain the rule behind each tricky line.
+- **Hint 3 gives the hardest step, not the solution.** It makes concrete the one step people get
+  stuck on, and leaves at least one essential part (the loop, the edge cases, how the result is put
+  together) to you, so giving up still teaches you something. Before, hint 3 spelled out the whole
+  reference solution in 55 of 59 audited challenges. The validator rejects a hint 3 with a code
+  block longer than 3 lines.
+- **The README no longer suggests the tool.** It names a data structure or library tool only when
+  the contract needs it, never "the `collections` module has a tool for this". Hint 1 says what
+  matters about the data; hint 2 names the tool and why it fits. When the practice area is one
+  exact tool, the README can say "Use X."
+- **`ginga review` checks more of the challenge** in its "About the challenge" section: a hint 3
+  that gives the solution away, explanation steps that state a result without the reason, and
+  README sentences that hint at a tool.
+- The 18 built-in examples follow the new rules. Challenges you already have don't change.
+
 ## 0.11.0 (2026-11-26)
 
 - **Challenges are written to rules based on ASD-STE100** (Simplified Technical English): short
